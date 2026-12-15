@@ -157,14 +157,14 @@ for s in slides:
     tab,screen=screen_of(n)
     attrs=f'id="slide-{n}" data-tab="{tab}" data-screen="{screen}" data-region="{region_of(n)[0]}" class="slide {"on-screen " if tab=="home" else ""}{"day" if is_day else "chapter" if cover else "reference-page"}" aria-labelledby="title-{n}" tabindex="-1" data-kind="{page_kind(n)}" data-kind-label="{KIND_LABELS[page_kind(n)]}" data-search="{e(search,quote=True)}"'
     if n==1:
-        sections.append(f'<article {attrs}><div class="hero-art"><img src="assets/rabbit-trip.svg" alt="穿著橘色衣服的小白兔帶著藍色行李箱，準備熱氣球旅行" width="900" height="600" fetchpriority="high"></div><div class="hero-copy"><p class="eyebrow">2027.09.24 — 10.12</p><p id="countdown" class="countdown" hidden></p><h1 id="title-1">土耳其環線<br>19 天的小旅行</h1><p>從伊斯坦堡的老街，到卡帕多奇亞的天空，沿著地中海，一路走回愛琴海。</p><a class="primary" href="#slide-4">查看 19 天行程</a><a class="secondary" href="#slide-6">從第一天開始</a></div></article>')
+        sections.append(f'<article {attrs}><div class="hero-art"><img src="assets/rabbit-trip.svg" alt="穿著橘色衣服的小白兔帶著藍色行李箱，準備熱氣球旅行" width="900" height="600" fetchpriority="high"></div><div class="hero-copy"><p class="eyebrow">9/24 — 10/12</p><p id="countdown" class="countdown" hidden></p><h1 id="title-1">土耳其環線<br>19 天的小旅行</h1><p>從伊斯坦堡的老街，到卡帕多奇亞的天空，沿著地中海，一路走回愛琴海。</p><a class="primary" href="#slide-4">查看 19 天行程</a><a class="secondary" href="#slide-6">從第一天開始</a></div></article>')
         continue
     if is_day:
         region,body=day_content(s); title='台北 → 伊斯坦堡' if n==6 else a[1]
         head=f'<p class="day-label">{e(a[0])}<span>{e(region)}</span></p><h2 id="title-{n}">{e(title)}</h2>{sticker(n)}'
     elif cover:
         head=f'<p class="eyebrow">旅途風景</p><h2 id="title-{n}">{e(s["title"])}</h2>{sticker(n)}'
-        body='<p class="chapter-summary">2027/9/24–10/12 · 19 天、18 晚，順時針環遊土耳其。</p>' if n==3 else ''
+        body='<p class="chapter-summary">9/24–10/12 · 19 天、18 晚，順時針環遊土耳其。</p>' if n==3 else ''
     else:
         head=f'<p class="eyebrow">旅行手帖</p><h2 id="title-{n}">{e(s["title"])}</h2>{sticker(n)}'; body=content(s)
     tools=''
