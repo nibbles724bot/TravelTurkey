@@ -296,7 +296,6 @@
   $('#dismiss-resume').addEventListener('click',()=>{$('#resume').hidden=true;storage.set('resume',null);});
   const trip=core.tripStatus(new Date());
   const dayIds=records.filter(record=>record.kind==='day').map(record=>record.id);
-  if(trip.phase!=='after'){const countdown=$('#countdown');countdown.hidden=false;countdown.textContent=trip.phase==='before'?`再 ${trip.days} 天出發`:`今天是第 ${trip.days} 天`;}
   tabs.get('day').hash=trip.phase==='during'?dayIds[trip.days-1]:resumeId||dayIds[0];
   /* A clear sideways swipe turns the day; screen edges stay with the system back gesture. */
   const journey=$('#journey');let swipe=null;
