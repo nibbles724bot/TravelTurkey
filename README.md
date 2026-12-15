@@ -2,7 +2,7 @@
 
 Miffy 配色的手機旅行手帖，將原始簡報重新排為可直接閱讀的每日交通、景點、美食與住宿資訊。
 
-- 日期：2027/9/24–10/12
+- 日期：9/24–10/12
 - [網站](https://nibbles724bot.github.io/TravelTurkey)
 - [原始簡報](https://docs.google.com/presentation/d/1R3rRgthyyVZKir0g0Ztm9C8AtsBktX26/edit)
 - 純靜態 HTML/CSS/JavaScript，可直接開啟 `index.html`，不需要安裝套件。外部地圖與來源需要網路。
