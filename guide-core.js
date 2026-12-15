@@ -65,5 +65,10 @@
     return value && typeof value==='object' && typeof value.id==='string' && validIds.has(value.id) ? value.id : null;
   }
   function selectedKind(value) { return ['all','day','food','practical','chapter'].includes(value)?value:'all'; }
-  return {MAX_QUERY, fold, boundedQuery, normalize, terms, matches, rank, search, snippet, hashId, safeResume, selectedKind};
+  function tripStatus(now) {
+    const day=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2027,8,24))/864e5);
+    if(day<0)return {phase:'before',days:-day};
+    return day<19?{phase:'during',days:day+1}:{phase:'after',days:0};
+  }
+  return {MAX_QUERY, fold, boundedQuery, normalize, terms, matches, rank, search, snippet, hashId, safeResume, selectedKind, tripStatus};
 });

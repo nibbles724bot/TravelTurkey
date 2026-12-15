@@ -56,3 +56,9 @@ test('day/date lookup selects the itinerary date rather than cross-day notes',()
  assert.deepEqual(core.search(items,'day7').map(x=>x.id),['seven']);
  assert.deepEqual(core.search(items,'9/30').map(x=>x.id),['seven']);
 });
+test('trip status counts calendar days before, during and after the journey',()=>{
+ assert.deepEqual(core.tripStatus(new Date(2027,8,23,23,59)),{phase:'before',days:1});
+ assert.deepEqual(core.tripStatus(new Date(2027,8,24,0,1)),{phase:'during',days:1});
+ assert.deepEqual(core.tripStatus(new Date(2027,9,12,12)),{phase:'during',days:19});
+ assert.deepEqual(core.tripStatus(new Date(2027,9,13)),{phase:'after',days:0});
+});

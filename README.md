@@ -3,9 +3,17 @@
 Miffy 配色的手機旅行手帖，將原始簡報重新排為可直接閱讀的每日交通、景點、美食與住宿資訊。
 
 - 日期：2027/9/24–10/12
-- [網站](https://nibbles724bot.github.io/TravelTurkey2027/)
+- [網站](https://nibbles724bot.github.io/TravelTurkey/)
 - [原始簡報](https://docs.google.com/presentation/d/1R3rRgthyyVZKir0g0Ztm9C8AtsBktX26/edit)
 - 純靜態 HTML/CSS/JavaScript，可直接開啟 `index.html`，不需要安裝套件。外部地圖與來源需要網路。
+
+## 手機 app 版面
+
+- 900px 以下一次只顯示一個畫面，底部分頁為首頁、行程、地圖、美食、準備；桌面維持側欄與連續長頁。
+- 行程頁上方有 19 天日期條，美食與準備頁有城市／資料切換條。左右滑動內容可換到前後一天或前後一項，瀏覽器返回鍵也會回到前一個畫面。
+- 首頁顯示出發倒數；旅途中「行程」分頁會直接打開當天。
+- 可從瀏覽器「加入主畫面」，以獨立視窗開啟（仍需網路，沒有離線快取）。
+- 每個城市有自己的顏色與貼紙：對照在 `scripts/build.py` 的 `REGIONS`，顏色在 `style.css`，圖案在 `assets/stickers.svg`。字型使用 Google Fonts 的 Chiron GoRound TC，載入失敗時改用系統圓體或黑體。
 
 ## 閱讀與導覽
 

@@ -113,3 +113,15 @@ assert advisory['source'] in guide.links and advisory['registration'] in guide.l
 assert 'travel-advisory' in guide.ids and 'advisory-title' in guide.ids
 for key in ['title','summary','reason','regions','documents','actions']:assert advisory[key] in text
 assert any(tag=='article' and attrs.get('id')=='slide-39' and advisory['title'] in attrs.get('data-search','') for tag,attrs in guide.nodes)
+
+# App screens: every page belongs to exactly one screen that a tab, strip or the home list can open.
+articles={attrs['id']:attrs for tag,attrs in guide.nodes if tag=='article'}
+assert {a['data-tab'] for a in articles.values()}=={'home','day','map','food','prep'}
+assert all(f"slide-{a['data-screen']}" in articles for a in articles.values())
+assert [i for i,a in articles.items() if 'on-screen' in a['class'].split()]==['slide-1','slide-3','slide-4']
+day_strip=markup.split('data-strip="day"')[1].split('</nav>')[0]
+assert re.findall(r'href="#(slide-\d+)"',day_strip)==[i for i,a in articles.items() if 'day' in a['class'].split()]
+assert markup.count('data-app-tab=')==5
+manifest=json.loads((ROOT/'manifest.webmanifest').read_text())
+for icon in manifest['icons']:assert (ROOT/icon['src']).is_file(),icon['src']
+for target in re.findall(r'<use href="#([\w-]+)"',markup):assert target in guide.ids,target
