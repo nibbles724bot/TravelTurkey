@@ -61,7 +61,13 @@ assert any(parse_qs(urlsplit(url).query)['query'][0]=='Karakoy Galata Istanbul T
 print(f'Validated {len(map_links)} Google Maps search links, including restaurants, lodging areas, cities and transport endpoints.')
 
 markup=(ROOT/'index.html').read_text()
-assert markup.count('<img ')==2 and 'assets/slides/' not in markup
+photos=json.loads((ROOT/'sight-photos.json').read_text())
+sight_names=[re.sub(r'<span class="sr-only">.*?</span>|<[^>]+>|\n','',h,flags=re.S).strip() for h in re.findall(r'<section class="sight">.*?<h4>(.*?)</h4>',markup,re.S)]
+assert {name for name in sight_names if not name.startswith('關於')}==set(photos),'Every sight needs exactly one photo'
+for name,photo in photos.items():
+    assert photo['src'].startswith('https://') and photo['artist'] and photo['license'] and photo['page'] in guide.links,name
+assert markup.count('class="sight-photo"')==len(photos)
+assert markup.count('<img ')==2+len(photos) and 'assets/slides/' not in markup
 assert '<select' not in markup and 'id="trip-menu"' in markup
 assert 'save-day' not in markup and 'share-day' not in markup and 'saved-toggle' not in markup
 assert markup.count('https://docs.google.com/presentation/d/1R3rRgthyyVZKir0g0Ztm9C8AtsBktX26/edit')==1

@@ -315,7 +315,7 @@
   const fontToggle=$('#font-toggle');
   function setLargeText(large){document.documentElement.classList.toggle('large-text',large);fontToggle.setAttribute('aria-pressed',String(large));fontToggle.textContent=large?'標準文字':'放大文字';updateStickyOffsets();}
   fontToggle.addEventListener('click',()=>{const large=!document.documentElement.classList.contains('large-text');setLargeText(large);storage.set('large-text',large);});
-  function imageFailure(image){if(image.dataset.failed)return;image.dataset.failed='true';image.hidden=true;const fallback=document.createElement('p');fallback.className='image-error';fallback.textContent='插畫暫時無法載入，文字行程仍可閱讀。';image.after(fallback);}
+  function imageFailure(image){if(image.dataset.failed)return;image.dataset.failed='true';image.hidden=true;if(image.closest('.sight-photo')){image.closest('.sight-photo').hidden=true;return;}const fallback=document.createElement('p');fallback.className='image-error';fallback.textContent='插畫暫時無法載入，文字行程仍可閱讀。';image.after(fallback);}
   for(const image of document.querySelectorAll('img')){image.addEventListener('error',()=>imageFailure(image),{once:true});if(image.complete&&image.naturalWidth===0)imageFailure(image);}
   window.addEventListener('beforeprint',()=>document.documentElement.classList.add('printing'));
   window.addEventListener('afterprint',()=>document.documentElement.classList.remove('printing'));

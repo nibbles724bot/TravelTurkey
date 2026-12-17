@@ -9,6 +9,8 @@ from html import escape as e
 ROOT = Path(__file__).resolve().parent.parent
 slides = json.loads((ROOT / 'slides.json').read_text())
 advisory = json.loads((ROOT / 'travel-advisory.json').read_text())
+# Freely licensed Wikimedia Commons photos, keyed by sight name.
+photos = json.loads((ROOT / 'sight-photos.json').read_text())
 days = [s for s in slides if s['paragraphs'] and s['paragraphs'][0].startswith('DAY')]
 FOOD_PAGES={9,13,18,22,29,35}
 KIND_LABELS={'day':'每日行程','food':'美食','practical':'交通與準備','chapter':'旅程與城市'}
@@ -59,6 +61,15 @@ def place_query(text):
         if name in text:return CITY_QUERIES[name]+' Turkey'
     return text+' Turkey'
 
+def sight_photo(name):
+    photo=photos.get(name)
+    if not photo:return ''
+    position=f' style="object-position:{photo["position"]}"' if 'position' in photo else ''
+    return f'<a class="sight-photo" href="{e(photo["page"],quote=True)}" target="_blank" rel="noopener noreferrer"><img src="{e(photo["src"],quote=True)}" width="{photo["width"]}" height="{photo["height"]}" loading="lazy" decoding="async" alt="{e(photo.get('note',name),quote=True)}的照片"{position}><span class="sr-only">（看大圖，另開分頁）</span></a>'
+
+def photo_credits():
+    return '<details class="photo-credits"><summary>景點照片授權</summary><p>照片來自 Wikimedia Commons，顯示時裁切為縮圖。</p><ul>'+''.join(f'<li>{e(name)}：{link(photo["title"],photo["page"])}，{e(photo["artist"])}，'+(link(photo['license'],photo['license_url']) if photo['license_url'] else e(photo['license']))+'</li>' for name,photo in photos.items())+'</ul></details>'
+
 def references(s, integrated=()):
     remaining=[item for item in s['links'] if item['url'] not in integrated]
     if not remaining: return ''
@@ -87,7 +98,7 @@ def day_content(s):
             query=parse_qs(urlparse(source['url']).query).get('q',[sights[i]+' '+region])[0] if source else sights[i]+' '+region
             destination={'蘇丹艾哈邁德廣場夜景':'Sultanahmet Meydanı, Binbirdirek, Fatih, İstanbul, Türkiye'}.get(sights[i],query+' Turkey')
             heading=maps(destination,sights[i],'景點 Google Maps：'+sights[i])
-        body+=f'<section class="sight"><h4>{heading}</h4>'
+        body+=f'<section class="sight">{sight_photo(sights[i])}<h4>{heading}</h4>'
         if i+1<len(sights):body+=p(sights[i+1])
         body+='</section>'
     stay_name=items[stay+1]
@@ -147,7 +158,7 @@ def content(s):
         body+='<p id="prep-progress" role="status">已完成 0 / 4 項</p><button id="reset-prep" class="js-only">重設準備清單</button>'
         return body+'</div>'
     if n==40:
-        return '<ul class="source-list">'+''.join('<li>'+link(l['text'],l['url'])+'</li>' for l in s['links'])+'</ul>'+p('每日行程下方的「照片與參考連結」可查看實景搜尋，原始簡報請由右上角連結開啟。')
+        return '<ul class="source-list">'+''.join('<li>'+link(l['text'],l['url'])+'</li>' for l in s['links'])+'</ul>'+p('每日行程下方的「照片與參考連結」可查看實景搜尋，原始簡報請由右上角連結開啟。')+photo_credits()
     return ''.join(p(t) for t in a)
 
 sections=[]

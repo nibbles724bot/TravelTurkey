@@ -446,3 +446,14 @@ html:not(.js) .js-only{display:none!important}html:not(.js) aside{display:block;
 @media(prefers-reduced-motion:reduce){.js .slide.on-screen,.js aside.is-open,#trip-menu[open]{animation:none!important}}
 @media(forced-colors:active){.app-tabs a[aria-current],.app-strip a[aria-current]{outline:2px solid Highlight;outline-offset:-4px}}
 @media print{.app-tabs,.app-strip,.sticker{display:none!important}}
+
+/* Sight photos: a sticker-like thumbnail the text flows around. */
+@media screen{
+ .sight,.sight h4{display:flow-root}
+ .sight-photo{float:left;width:7rem;height:7rem;margin:.25rem 1rem .5rem 0;border:var(--outline);border-radius:22px;overflow:hidden;background:var(--zone)}
+ .sight-photo img{display:block;width:100%;height:100%;object-fit:cover}
+ .photo-credits li{font-size:.875rem;line-height:1.7}.photo-credits li a{display:inline;padding:0}
+}
+@media screen and (min-width:601px){.sight-photo{width:12rem;height:9rem;margin-right:1.5rem}}
+@media screen and (max-width:359px){.sight-photo{width:5.5rem;height:5.5rem;margin-right:.75rem;border-radius:18px}}
+@media print{.sight-photo,.photo-credits{display:none}}
