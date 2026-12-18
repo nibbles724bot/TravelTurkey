@@ -318,33 +318,34 @@
   function updatePrep(){const count=checks.filter(check=>check.checked).length;$('#prep-progress').textContent=`已完成 ${count} / ${checks.length} 項`;for(const check of checks)check.closest('.prep-item').classList.toggle('completed',check.checked);$('#reset-prep').disabled=count===0;}
   for(const check of checks){check.checked=storage.get(check.dataset.key,false)===true;check.addEventListener('change',()=>{const persisted=storage.set(check.dataset.key,check.checked);updatePrep();if(!persisted)announce('本次瀏覽期間會保留勾選狀態');});}
   $('#reset-prep').addEventListener('click',()=>{for(const check of checks){check.checked=false;storage.set(check.dataset.key,false);}updatePrep();announce('已重設準備清單');});
-  /* Budget: rates and amounts are the traveller's own; nothing is assumed. */
+  /* Budget: estimates are per person; group prices are split and either-or activities count once. */
   const budgetTool=$('.budget-tool');
   if(budgetTool){
-    const costs=JSON.parse(budgetTool.dataset.costs);
+    const costs=JSON.parse(budgetTool.dataset.costs);const estimates=JSON.parse(budgetTool.dataset.estimates);
     const fields=[...budgetTool.querySelectorAll('[data-budget]')];
-    const saved=storage.get('budget',{});
-    const money=value=>`NT$ ${Math.round(value).toLocaleString('zh-TW')}`;
-    const number=key=>{const field=fields.find(item=>item.dataset.budget===key);const value=Number(field.value);return field.value!==''&&Number.isFinite(value)&&value>=0?value:null;};
-    for(const field of fields)if(typeof saved[field.dataset.budget]==='string')field.value=saved[field.dataset.budget];
+    const saved=storage.get('budget-v2',{});
+    const money=value=>`NT$ ${(Math.round(value/1000)*1000).toLocaleString('zh-TW')}`;
+    const number=key=>{const field=fields.find(item=>item.dataset.budget===key);const value=Number(field.value);return field.value!==''&&Number.isFinite(value)&&value>0?value:Number(field.dataset.default);};
+    for(const field of fields)if(typeof saved[field.dataset.budget]==='string'&&saved[field.dataset.budget]!=='')field.value=saved[field.dataset.budget];
     function updateBudget({persist=true}={}) {
-      const people=Math.max(1,Math.min(20,Math.round(number('people')||1)));
-      let low=0,high=0,counted=0;const choices=new Map();
+      const people=Math.max(1,Math.min(20,Math.round(number('people'))));
+      let low=0,high=0;const choices=new Map();
       for(const cost of costs){
-        const rate=number(`rate-${cost.currency}`);if(!rate)continue;
-        const times=cost.per_group?1:people;const range=[cost.low*rate*times,cost.high*rate*times];
+        const rate=number(`rate-${cost.currency}`);const share=cost.per_group?1/people:1;const range=[cost.low*rate*share,cost.high*rate*share];
         if(cost.choice){const seen=choices.get(cost.choice);choices.set(cost.choice,seen?[Math.min(seen[0],range[0]),Math.max(seen[1],range[1])]:range);continue;}
-        low+=range[0];high+=range[1];counted++;
+        low+=range[0];high+=range[1];
       }
-      for(const [choiceLow,choiceHigh] of choices.values()){low+=choiceLow;high+=choiceHigh;counted++;}
-      $('#known-sum').textContent=counted?`已知費用 ${people} 人約 ${money(low)}${Math.round(high)!==Math.round(low)?`–${money(high).slice(4)}`:''}（${counted} 項，二選一的活動只算一項）`:'填入匯率後會顯示台幣合計。';
-      const mine=fields.filter(field=>field.dataset.budget.startsWith('category-')).reduce((sum,field)=>sum+(number(field.dataset.budget)||0),0);
-      $('#budget-total').textContent=`我的預算合計 ${money(mine)}${people>1?`，每人約 ${money(mine/people)}`:''}`;
-      $('#reset-budget').disabled=fields.every(field=>field.value===''||(field.dataset.budget==='people'&&field.value==='1'));
-      if(persist&&!storage.set('budget',Object.fromEntries(fields.map(field=>[field.dataset.budget,field.value]))))announce('本次瀏覽期間會保留預算');
+      for(const [choiceLow,choiceHigh] of choices.values()){low+=choiceLow;high+=choiceHigh;}
+      $('#known-sum').textContent=`NT$ ${Math.round(low).toLocaleString('zh-TW')}–${Math.round(high).toLocaleString('zh-TW')}`;
+      for(const estimate of estimates){low+=estimate.low;high+=estimate.high;}
+      const total=$('#budget-total');
+      total.querySelector('strong').textContent=`${money(low)}–${money(high).slice(4)}`;
+      total.querySelector('small').textContent=`${people} 人合計約 ${money(low*people)}–${money(high*people).slice(4)}`;
+      $('#reset-budget').disabled=fields.every(field=>field.value===field.dataset.default);
+      if(persist&&!storage.set('budget-v2',Object.fromEntries(fields.map(field=>[field.dataset.budget,field.value]))))announce('本次瀏覽期間會保留設定');
     }
     budgetTool.addEventListener('input',()=>updateBudget());
-    $('#reset-budget').addEventListener('click',()=>{for(const field of fields)field.value=field.dataset.budget==='people'?'1':'';updateBudget();announce('已清空預算');});
+    $('#reset-budget').addEventListener('click',()=>{for(const field of fields)field.value=field.dataset.default;updateBudget();announce('已恢復預設人數與匯率');});
     updateBudget({persist:false});
   }
   const fontToggle=$('#font-toggle');

@@ -1,17 +1,147 @@
 {
- "note": "以下為簡報與行前資料中已寫出的價格，多為 2026 年參考價；機票、住宿與餐飲原稿沒有金額，請自行填入。",
+ "note": "機票、住宿、餐飲與其他交通是依 2026 年 12 月查到的行情估算；行程裡的活動與車票沿用原稿價格。出發前價格與匯率都會變動。",
  "costs": [
-  {"item": "電子簽證強制保險與手續費", "slide": 39, "currency": "USD", "low": 12.55, "high": 12.55, "unit": "每人", "detail": "保險約 US$12＋手續費 US$0.55"},
-  {"item": "Çemberlitaş 土耳其浴", "slide": 7, "currency": "TRY", "low": 1200, "high": 3800, "unit": "每人", "detail": "另給服務人員 15–20% 小費"},
-  {"item": "FlixBus 伊斯坦堡 → 番紅花城", "slide": 11, "currency": "EUR", "low": 21, "high": 21, "unit": "每人", "detail": "約 €21 起"},
-  {"item": "熱氣球共乘籃", "slide": 16, "currency": "USD", "low": 160, "high": 350, "unit": "每人", "detail": "依季節與籃子大小"},
-  {"item": "內姆魯特山私人包車團", "slide": 21, "currency": "EUR", "low": 592, "high": 592, "unit": "每團", "detail": "€592 起；合團較便宜，出發前詢價", "per_group": true},
-  {"item": "克科瓦獨木舟團", "slide": 27, "currency": "USD", "low": 62, "high": 62, "unit": "每人", "detail": "含午餐與接送"},
-  {"item": "Simena 古堡門票", "slide": 27, "currency": "EUR", "low": 4, "high": 4, "unit": "每人", "detail": "獨木舟團另付"},
-  {"item": "Babadağ 滑翔傘", "slide": 28, "currency": "USD", "low": 150, "high": 200, "unit": "每人", "detail": "與六島遊船排不進同一個下午，二選一", "choice": "oludeniz"},
-  {"item": "歐魯旦尼斯六島遊船", "slide": 28, "currency": "EUR", "low": 45, "high": 50, "unit": "每人", "detail": "與滑翔傘二選一", "choice": "oludeniz"},
-  {"item": "代尼茲利 → 塞爾丘克火車", "slide": 32, "currency": "TRY", "low": 280, "high": 280, "unit": "每人", "detail": "約 280 TL"},
-  {"item": "塞爾丘克 → 伊茲密爾機場火車", "slide": 34, "currency": "TRY", "low": 90, "high": 90, "unit": "每人", "detail": "TCDD 約 90 TL"}
+  {
+   "item": "電子簽證強制保險與手續費",
+   "slide": 39,
+   "currency": "USD",
+   "low": 12.55,
+   "high": 12.55,
+   "unit": "每人",
+   "detail": "保險約 US$12＋手續費 US$0.55"
+  },
+  {
+   "item": "Çemberlitaş 土耳其浴",
+   "slide": 7,
+   "currency": "TRY",
+   "low": 1200,
+   "high": 3800,
+   "unit": "每人",
+   "detail": "另給服務人員 15–20% 小費"
+  },
+  {
+   "item": "FlixBus 伊斯坦堡 → 番紅花城",
+   "slide": 11,
+   "currency": "EUR",
+   "low": 21,
+   "high": 21,
+   "unit": "每人",
+   "detail": "約 €21 起"
+  },
+  {
+   "item": "熱氣球共乘籃",
+   "slide": 16,
+   "currency": "USD",
+   "low": 160,
+   "high": 350,
+   "unit": "每人",
+   "detail": "依季節與籃子大小"
+  },
+  {
+   "item": "內姆魯特山私人包車團",
+   "slide": 21,
+   "currency": "EUR",
+   "low": 592,
+   "high": 592,
+   "unit": "每團",
+   "detail": "€592 起；合團較便宜，出發前詢價",
+   "per_group": true
+  },
+  {
+   "item": "克科瓦獨木舟團",
+   "slide": 27,
+   "currency": "USD",
+   "low": 62,
+   "high": 62,
+   "unit": "每人",
+   "detail": "含午餐與接送"
+  },
+  {
+   "item": "Simena 古堡門票",
+   "slide": 27,
+   "currency": "EUR",
+   "low": 4,
+   "high": 4,
+   "unit": "每人",
+   "detail": "獨木舟團另付"
+  },
+  {
+   "item": "Babadağ 滑翔傘",
+   "slide": 28,
+   "currency": "USD",
+   "low": 150,
+   "high": 200,
+   "unit": "每人",
+   "detail": "與六島遊船排不進同一個下午，二選一",
+   "choice": "oludeniz"
+  },
+  {
+   "item": "歐魯旦尼斯六島遊船",
+   "slide": 28,
+   "currency": "EUR",
+   "low": 45,
+   "high": 50,
+   "unit": "每人",
+   "detail": "與滑翔傘二選一",
+   "choice": "oludeniz"
+  },
+  {
+   "item": "代尼茲利 → 塞爾丘克火車",
+   "slide": 32,
+   "currency": "TRY",
+   "low": 280,
+   "high": 280,
+   "unit": "每人",
+   "detail": "約 280 TL"
+  },
+  {
+   "item": "塞爾丘克 → 伊茲密爾機場火車",
+   "slide": 34,
+   "currency": "TRY",
+   "low": 90,
+   "high": 90,
+   "unit": "每人",
+   "detail": "TCDD 約 90 TL"
+  }
  ],
- "categories": ["機票", "住宿", "城際交通", "門票與活動", "餐飲", "購物與其他"]
+ "travellers": 2,
+ "rates": {
+  "checked": "2026-12-18",
+  "USD": 33.1,
+  "EUR": 35.6,
+  "TRY": 0.645,
+  "basis": "臺灣銀行間與第一銀行牌告約 33.0–33.2（美元）、35.4–35.8（歐元）；1 美元約 51.3 里拉"
+ },
+ "estimates": [
+  {
+   "item": "國際機票",
+   "low": 28000,
+   "high": 40000,
+   "basis": "土航台北–伊斯坦堡直飛來回經濟艙，比價網站約 NT$27,600 起；9 月出發與行李另計時取較高值"
+  },
+  {
+   "item": "土耳其國內線 2 段",
+   "low": 3500,
+   "high": 6000,
+   "basis": "AJet 阿德亞曼→安塔利亞約 ₺3,700–4,700、伊茲密爾→伊斯坦堡約 ₺1,400–3,200，含托運行李加價"
+  },
+  {
+   "item": "住宿 18 晚",
+   "low": 19000,
+   "high": 38500,
+   "basis": "中等旅館與洞穴飯店每晚每房約 €60–120，兩人同房分攤"
+  },
+  {
+   "item": "餐飲 19 天",
+   "low": 17000,
+   "high": 30500,
+   "basis": "旅館早餐加在地餐廳，每人每天約 €25–45"
+  },
+  {
+   "item": "其他交通",
+   "low": 4500,
+   "high": 9000,
+   "basis": "約 7 段長途巴士每段 €15–30，加上機場、計程車與市內交通"
+  }
+ ]
 }
