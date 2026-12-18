@@ -1,0 +1,17 @@
+{
+ "note": "以下為簡報與行前資料中已寫出的價格，多為 2026 年參考價；機票、住宿與餐飲原稿沒有金額，請自行填入。",
+ "costs": [
+  {"item": "電子簽證強制保險與手續費", "slide": 39, "currency": "USD", "low": 12.55, "high": 12.55, "unit": "每人", "detail": "保險約 US$12＋手續費 US$0.55"},
+  {"item": "Çemberlitaş 土耳其浴", "slide": 7, "currency": "TRY", "low": 1200, "high": 3800, "unit": "每人", "detail": "另給服務人員 15–20% 小費"},
+  {"item": "FlixBus 伊斯坦堡 → 番紅花城", "slide": 11, "currency": "EUR", "low": 21, "high": 21, "unit": "每人", "detail": "約 €21 起"},
+  {"item": "熱氣球共乘籃", "slide": 16, "currency": "USD", "low": 160, "high": 350, "unit": "每人", "detail": "依季節與籃子大小"},
+  {"item": "內姆魯特山私人包車團", "slide": 21, "currency": "EUR", "low": 592, "high": 592, "unit": "每團", "detail": "€592 起；合團較便宜，出發前詢價", "per_group": true},
+  {"item": "克科瓦獨木舟團", "slide": 27, "currency": "USD", "low": 62, "high": 62, "unit": "每人", "detail": "含午餐與接送"},
+  {"item": "Simena 古堡門票", "slide": 27, "currency": "EUR", "low": 4, "high": 4, "unit": "每人", "detail": "獨木舟團另付"},
+  {"item": "Babadağ 滑翔傘", "slide": 28, "currency": "USD", "low": 150, "high": 200, "unit": "每人", "detail": "與六島遊船排不進同一個下午，二選一", "choice": "oludeniz"},
+  {"item": "歐魯旦尼斯六島遊船", "slide": 28, "currency": "EUR", "low": 45, "high": 50, "unit": "每人", "detail": "與滑翔傘二選一", "choice": "oludeniz"},
+  {"item": "代尼茲利 → 塞爾丘克火車", "slide": 32, "currency": "TRY", "low": 280, "high": 280, "unit": "每人", "detail": "約 280 TL"},
+  {"item": "塞爾丘克 → 伊茲密爾機場火車", "slide": 34, "currency": "TRY", "low": 90, "high": 90, "unit": "每人", "detail": "TCDD 約 90 TL"}
+ ],
+ "categories": ["機票", "住宿", "城際交通", "門票與活動", "餐飲", "購物與其他"]
+}

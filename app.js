@@ -6,6 +6,10 @@
   const $ = selector => document.querySelector(selector);
   const slides = [...document.querySelectorAll('.slide')];
   const byId = new Map(slides.map(slide => [slide.id, slide]));
+  /* Days and the budget have readable addresses (#day-07, #budget); old #slide-N links still work. */
+  const aliases = new Map(slides.filter(slide=>slide.dataset.anchor).map(slide=>[slide.dataset.anchor,slide.id]));
+  const slideId = hash => { const id=core.hashId(hash);return aliases.get(id)||id; };
+  const anchorOf = id => byId.get(id)?.dataset.anchor||id;
   const search = $('#search');
   const result = $('#result');
   const resultList = $('#search-results');
@@ -27,7 +31,7 @@
     return {id:slide.id, element:slide, order, title:core.normalize(title), titleText:title, meta:core.normalize(meta), metaText:meta, kind:slide.dataset.kind, kindLabel:slide.dataset.kindLabel, search:core.normalize(slide.dataset.search), parts};
   });
   const menuRecords = menuLinks.map((link, order) => {
-    const id=core.hashId(link.hash);const meta=byId.get(id)?.querySelector('.day-label')?.textContent || '';
+    const id=slideId(link.hash);const meta=byId.get(id)?.querySelector('.day-label')?.textContent || '';
     return {id,element:link,order,kind:link.dataset.kind,title:core.normalize(link.textContent),meta:core.normalize(meta),search:core.normalize(link.textContent+' '+meta+' '+(byId.get(id)?.dataset.search||''))};
   });
   const memory = new Map();
@@ -62,12 +66,12 @@
     for(const item of slides)item.classList.toggle('on-screen',item.dataset.screen===screen);
     document.documentElement.dataset.tab=tab;
     for(const [name,anchor] of tabs){if(name===tab)anchor.setAttribute('aria-current','page');else anchor.removeAttribute('aria-current');}
-    if(tab==='day'||tab==='food')tabs.get(tab).hash=main.id;
+    if(tab==='day'||tab==='food')tabs.get(tab).hash=anchorOf(main.id);
     if(tab==='day')tabs.get('food').hash=main.querySelector('.day-shortcuts a:nth-child(2)').hash;
     for(const strip of strips){
       strip.hidden=strip.dataset.strip!==tab;
       for(const chip of strip.children){
-        if(chip.hash!==`#${main.id}`){chip.removeAttribute('aria-current');continue;}
+        if(slideId(chip.hash)!==main.id){chip.removeAttribute('aria-current');continue;}
         chip.setAttribute('aria-current','page');
         if(!strip.hidden)strip.scrollLeft=chip.offsetLeft-(strip.clientWidth-chip.offsetWidth)/2;
       }
@@ -77,7 +81,7 @@
   function stepScreen(direction) {
     const strip=strips.find(item=>!item.hidden);if(!strip)return;
     const chips=[...strip.children];const next=chips[chips.findIndex(chip=>chip.hasAttribute('aria-current'))+direction];
-    if(next){clearSearch();goTo(core.hashId(next.hash));}
+    if(next){clearSearch();goTo(slideId(next.hash));}
   }
   function announce(message) {
     notice.textContent=message;notice.classList.add('visible');clearTimeout(noticeTimer);
@@ -125,7 +129,7 @@
     if(resultList.hidden)return;
     const fragment=document.createDocumentFragment();
     for(const record of matches){
-      const li=document.createElement('li');const a=document.createElement('a');a.href=`#${record.id}`;
+      const li=document.createElement('li');const a=document.createElement('a');a.href=`#${anchorOf(record.id)}`;
       const meta=document.createElement('span');meta.className='result-meta';meta.textContent=record.metaText;
       const title=document.createElement('strong');title.textContent=record.titleText;
       a.append(meta,title);
@@ -173,12 +177,12 @@
     const date=slide.querySelector('.day-label');
     $('#jump-label').textContent=date?date.childNodes[0].textContent.trim():slide.dataset.tab==='home'?'旅程目錄':slide.dataset.kindLabel;
     $('#jump-subtitle').textContent=slide.dataset.tab==='home'?'想看哪一天？':slide.querySelector('h1,h2').textContent.trim();
-    for(const anchor of menuLinks){if(anchor.hash===`#${slide.id}`)anchor.setAttribute('aria-current','page');else anchor.removeAttribute('aria-current');}
+    for(const anchor of menuLinks){if(slideId(anchor.hash)===slide.id)anchor.setAttribute('aria-current','page');else anchor.removeAttribute('aria-current');}
   }
   function filterMenu() {
     menuSearch.value=core.boundedQuery(menuSearch.value);
     const ids=new Set(core.search(menuRecords,menuSearch.value,menuKind).map(record=>record.id));
-    for(const link of menuLinks){const show=ids.has(core.hashId(link.hash));link.hidden=!show;if(link.parentElement.tagName==='LI')link.parentElement.hidden=!show;}
+    for(const link of menuLinks){const show=ids.has(slideId(link.hash));link.hidden=!show;if(link.parentElement.tagName==='LI')link.parentElement.hidden=!show;}
     for(const group of tripMenu.querySelectorAll('.menu-group'))group.hidden=![...group.querySelectorAll('[data-menu-item]')].some(item=>!item.hidden);
     $('#menu-count').textContent=`${ids.size} 個章節`;
     $('#menu-empty').hidden=ids.size!==0;$('#menu-clear').disabled=!menuSearch.value&&menuKind==='all';
@@ -201,7 +205,7 @@
   $('#close-menu').addEventListener('click',closeMenu);
   tripMenu.addEventListener('click',event=>{
     const anchor=event.target.closest('[data-menu-item]');
-    if(anchor){event.preventDefault();menuDestination=core.hashId(anchor.hash);clearSearch();closeMenu();return;}
+    if(anchor){event.preventDefault();menuDestination=slideId(anchor.hash);clearSearch();closeMenu();return;}
     if(event.target===tripMenu){const rect=tripMenu.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeMenu();}
   });
   tripMenu.addEventListener('close',()=>{
@@ -215,13 +219,15 @@
   $('#menu-clear').addEventListener('click',()=>{resetMenu();menuSearch.focus();});
   $('#menu-reset').addEventListener('click',()=>{resetMenu();menuSearch.focus();});
   for(const button of document.querySelectorAll('[data-menu-kind]'))button.addEventListener('click',()=>{menuKind=button.dataset.menuKind;filterMenu();menuBody.scrollTop=0;});
-  function goTo(id){if(location.hash===`#${id}`)navigateToHash();else location.hash=id;}
+  function goTo(id){const hash=`#${anchorOf(id)}`;if(location.hash===hash)navigateToHash();else location.hash=hash;}
   function navigateToHash({focus=true}={}) {
-    const id=core.hashId(location.hash);const target=id?document.getElementById(id):null;if(!target)return;
+    const id=slideId(location.hash);const target=id?document.getElementById(id):null;if(!target)return;
     const article=target.closest('.slide');if(article?.hidden)clearSearch();
     openSearch(false);
     const main=article&&mobile.matches?showScreen(article):null;updateStickyOffsets();
     if(article){setCurrent(main||article);navigationId=article.id;clearTimeout(navigationTimer);navigationTimer=setTimeout(()=>{navigationId=null;},300);}
+    /* Old #slide-N links settle on the readable address. */
+    if(article&&target===article&&location.hash!==`#${anchorOf(article.id)}`){try{history.replaceState(history.state,'',`#${anchorOf(article.id)}`);}catch{/* File previews may block history. */}}
     if(focus)target.focus({preventScroll:true});
     if(main&&(target===main||slides.find(slide=>slide.classList.contains('on-screen'))===target))window.scrollTo({top:0,behavior:'instant'});
     else target.scrollIntoView({block:'start',behavior:'instant'});
@@ -230,13 +236,13 @@
   window.addEventListener('hashchange',()=>{if(ignoredHistoryHash===location.hash){ignoredHistoryHash=null;return;}ignoredHistoryHash=null;navigateToHash();});
   document.addEventListener('click',event=>{
     const anchor=event.target.closest('a[href^="#"]');if(!anchor||anchor.closest('#trip-menu'))return;
-    const id=core.hashId(anchor.hash);const target=id?document.getElementById(id):null;if(!target)return;
+    const id=slideId(anchor.hash);const target=id?document.getElementById(id):null;if(!target)return;
     if(target.closest('.slide')?.hidden||anchor.closest('.app-tabs,.app-strip'))clearSearch();
     if(location.hash===anchor.hash){event.preventDefault();navigateToHash();}
   });
   function restoreQuery(){const url=new URL(location.href);search.value=core.boundedQuery(url.searchParams.get('q')||'');searchKind=core.selectedKind(url.searchParams.get('kind'));filterSlides({sync:false});}
   window.addEventListener('popstate',()=>{
-    restoreQuery();const target=byId.get(core.hashId(location.hash));
+    restoreQuery();const target=byId.get(slideId(location.hash));
     if((search.value||searchKind!=='all')&&(!target||target.hidden)){ignoredHistoryHash=location.hash;openSearch(true,{focus:false});return;}
     if(location.hash)navigateToHash({focus:false});
   });
@@ -252,7 +258,7 @@
     event.preventDefault();goTo(visible[next].id);
   });
   const sectionLinks=[...document.querySelectorAll('aside nav a')];
-  const sectionPositions=sectionLinks.map(link=>({link,order:slides.indexOf(byId.get(core.hashId(link.hash)))}));
+  const sectionPositions=sectionLinks.map(link=>({link,order:slides.indexOf(byId.get(slideId(link.hash)))}));
   let lastCurrent;
   function setCurrent(slide) {
     if(slide===lastCurrent)return;lastCurrent=slide;current=slide;updateJump(slide);
@@ -292,11 +298,11 @@
   if(mobile.addEventListener)mobile.addEventListener('change',breakpointChange);else mobile.addListener(breakpointChange);
   $('#back-top').addEventListener('click',()=>{clearSearch();goTo('slide-1');});
   const resumeId=core.safeResume(storage.get('resume',null),new Set(records.filter(record=>record.kind==='day').map(record=>record.id)));
-  if(!location.hash&&resumeId){$('#resume').hidden=false;$('#resume-label').textContent=`上次讀到：${byId.get(resumeId).querySelector('h2').textContent}`;$('#resume-link').href=`#${resumeId}`;}
+  if(!location.hash&&resumeId){$('#resume').hidden=false;$('#resume-label').textContent=`上次讀到：${byId.get(resumeId).querySelector('h2').textContent}`;$('#resume-link').href=`#${anchorOf(resumeId)}`;}
   $('#dismiss-resume').addEventListener('click',()=>{$('#resume').hidden=true;storage.set('resume',null);});
   const trip=core.tripStatus(new Date());
   const dayIds=records.filter(record=>record.kind==='day').map(record=>record.id);
-  tabs.get('day').hash=trip.phase==='during'?dayIds[trip.days-1]:resumeId||dayIds[0];
+  tabs.get('day').hash=anchorOf(trip.phase==='during'?dayIds[trip.days-1]:resumeId||dayIds[0]);
   /* A clear sideways swipe turns the day; screen edges stay with the system back gesture. */
   const journey=$('#journey');let swipe=null;
   journey.addEventListener('touchstart',event=>{
@@ -312,6 +318,35 @@
   function updatePrep(){const count=checks.filter(check=>check.checked).length;$('#prep-progress').textContent=`已完成 ${count} / ${checks.length} 項`;for(const check of checks)check.closest('.prep-item').classList.toggle('completed',check.checked);$('#reset-prep').disabled=count===0;}
   for(const check of checks){check.checked=storage.get(check.dataset.key,false)===true;check.addEventListener('change',()=>{const persisted=storage.set(check.dataset.key,check.checked);updatePrep();if(!persisted)announce('本次瀏覽期間會保留勾選狀態');});}
   $('#reset-prep').addEventListener('click',()=>{for(const check of checks){check.checked=false;storage.set(check.dataset.key,false);}updatePrep();announce('已重設準備清單');});
+  /* Budget: rates and amounts are the traveller's own; nothing is assumed. */
+  const budgetTool=$('.budget-tool');
+  if(budgetTool){
+    const costs=JSON.parse(budgetTool.dataset.costs);
+    const fields=[...budgetTool.querySelectorAll('[data-budget]')];
+    const saved=storage.get('budget',{});
+    const money=value=>`NT$ ${Math.round(value).toLocaleString('zh-TW')}`;
+    const number=key=>{const field=fields.find(item=>item.dataset.budget===key);const value=Number(field.value);return field.value!==''&&Number.isFinite(value)&&value>=0?value:null;};
+    for(const field of fields)if(typeof saved[field.dataset.budget]==='string')field.value=saved[field.dataset.budget];
+    function updateBudget({persist=true}={}) {
+      const people=Math.max(1,Math.min(20,Math.round(number('people')||1)));
+      let low=0,high=0,counted=0;const choices=new Map();
+      for(const cost of costs){
+        const rate=number(`rate-${cost.currency}`);if(!rate)continue;
+        const times=cost.per_group?1:people;const range=[cost.low*rate*times,cost.high*rate*times];
+        if(cost.choice){const seen=choices.get(cost.choice);choices.set(cost.choice,seen?[Math.min(seen[0],range[0]),Math.max(seen[1],range[1])]:range);continue;}
+        low+=range[0];high+=range[1];counted++;
+      }
+      for(const [choiceLow,choiceHigh] of choices.values()){low+=choiceLow;high+=choiceHigh;counted++;}
+      $('#known-sum').textContent=counted?`已知費用 ${people} 人約 ${money(low)}${Math.round(high)!==Math.round(low)?`–${money(high).slice(4)}`:''}（${counted} 項，二選一的活動只算一項）`:'填入匯率後會顯示台幣合計。';
+      const mine=fields.filter(field=>field.dataset.budget.startsWith('category-')).reduce((sum,field)=>sum+(number(field.dataset.budget)||0),0);
+      $('#budget-total').textContent=`我的預算合計 ${money(mine)}${people>1?`，每人約 ${money(mine/people)}`:''}`;
+      $('#reset-budget').disabled=fields.every(field=>field.value===''||(field.dataset.budget==='people'&&field.value==='1'));
+      if(persist&&!storage.set('budget',Object.fromEntries(fields.map(field=>[field.dataset.budget,field.value]))))announce('本次瀏覽期間會保留預算');
+    }
+    budgetTool.addEventListener('input',()=>updateBudget());
+    $('#reset-budget').addEventListener('click',()=>{for(const field of fields)field.value=field.dataset.budget==='people'?'1':'';updateBudget();announce('已清空預算');});
+    updateBudget({persist:false});
+  }
   const fontToggle=$('#font-toggle');
   function setLargeText(large){document.documentElement.classList.toggle('large-text',large);fontToggle.setAttribute('aria-pressed',String(large));fontToggle.textContent=large?'標準文字':'放大文字';updateStickyOffsets();}
   fontToggle.addEventListener('click',()=>{const large=!document.documentElement.classList.contains('large-text');setLargeText(large);storage.set('large-text',large);});
@@ -320,7 +355,7 @@
   window.addEventListener('beforeprint',()=>document.documentElement.classList.add('printing'));
   window.addEventListener('afterprint',()=>document.documentElement.classList.remove('printing'));
   setLargeText(storage.get('large-text',false)===true);restoreQuery();filterMenu();updatePrep();updateStickyOffsets();createObserver();setCurrent(slides[0]);if(mobile.matches)showScreen(slides[0]);
-  const openTarget=mobile.matches&&byId.has(core.hashId(location.hash));
+  const openTarget=mobile.matches&&byId.has(slideId(location.hash));
   if(!openTarget&&(search.value||searchKind!=='all'))openSearch(true,{focus:false});
   if(location.hash&&(openTarget||!search.value)){navigateToHash({focus:false});window.addEventListener('load',()=>navigateToHash({focus:false}),{once:true});}
   delete document.documentElement.dataset.direction; /* Arriving is not a page turn. */

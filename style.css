@@ -445,6 +445,22 @@ html:not(.js) .js-only{display:none!important}html:not(.js) aside{display:block;
 @keyframes rise{from{transform:translateY(24px)}}
 @media(prefers-reduced-motion:reduce){.js .slide.on-screen,.js aside.is-open,#trip-menu[open]{animation:none!important}}
 @media(forced-colors:active){.app-tabs a[aria-current],.app-strip a[aria-current]{outline:2px solid Highlight;outline-offset:-4px}}
+/* Budget page. */
+.anchor-alias{display:block;height:0}
+.known-costs{list-style:none;margin:0 0 1.5rem;padding:0}
+.known-costs li{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:.85rem 0;border-bottom:2px dotted #cfdadd}
+.known-costs li>div{min-width:0}.known-costs a{font-weight:700;color:var(--ink);text-decoration-color:#b9c8cc;text-decoration-thickness:2px}
+.known-costs small{display:block;font-size:.8125rem;color:var(--muted);line-height:1.6;margin-top:.15rem}
+.cost-amount{flex:none;text-align:right;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cost-amount small{margin:0}
+.budget-tool h3{margin-top:1.5rem}.budget-help{font-size:.875rem;color:var(--muted)}
+.budget-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(8.5rem,40%),1fr));gap:.75rem 1rem;margin:.75rem 0 1rem}
+.budget-fields label{display:grid;gap:.35rem;margin:0;font-size:.875rem;font-weight:700}
+.budget-fields label>span{display:flex;align-items:center;gap:.4rem;font-weight:600}
+.budget-fields input{text-align:right;font-variant-numeric:tabular-nums;min-width:0}
+.budget-sum,.budget-total{padding:.9rem 1.1rem;border-radius:20px;background:#fff5cc;font-weight:700;font-variant-numeric:tabular-nums}
+.budget-total{background:var(--yolk);border:var(--outline);font-size:1.0625rem}
+#reset-budget{font-size:.875rem;margin-top:.25rem}
 @media print{.app-tabs,.app-strip,.sticker{display:none!important}}
 
 /* Sight photos: a sticker-like thumbnail the text flows around. */
